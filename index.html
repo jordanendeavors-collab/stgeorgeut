@@ -12,9 +12,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="St. George Watch">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>St. George Watch — Live weather, alerts, crime and local conditions for St. George, UT</title>
-<meta name="description" content="Live weather, National Weather Service alerts, police activity, earthquakes, wildfire reports, and local places for St. George, Utah.">
+<title>St. George, UT Live Weather &amp; Alerts | St. George Watch</title>
+<meta name="description" content="Live weather, National Weather Service alerts, emergency numbers, earthquakes, wildfire reports, and local places for St. George, Utah.">
 <link rel="canonical" href="https://www.stgeorgewatch.com/">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <style>
 :root{--clay:#8a2a14;--accentD:#cd7a6a;--gold:#cd7a6a}
 [data-theme="light"]{--bg:#fcf3ef;--card:#ffffff;--alert-bg:#ffffff;--border:#e3dbd7;--border2:#d1cac6;--night:#3e1309;--dusk:#45150a;--text:#2a1510;--text2:#5e4c48;--text3:#7a6965;--ember:#b3361e;--danger:#b02020;--warn:#8f5400;--info:#1a6fa8;--success:#1f7a4d;--masthead-bg:#3e1309;--sec-border:#3e1309;--sec-color:#2a1510;--tog-bg:rgba(255,255,255,.12);--badge-bg:rgba(0,0,0,.07);}
@@ -204,23 +205,24 @@ html[data-theme="light"] #weather-canvas{display:none}
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="St. George Watch">
-<meta property="og:title" content="St. George Watch — Live weather, alerts, crime and local conditions for St. George, UT">
-<meta property="og:description" content="Live weather, National Weather Service alerts, police activity, earthquakes, wildfire reports, and local places for St. George, Utah.">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="St. George, UT Live Weather &amp; Alerts | St. George Watch">
+<meta property="og:description" content="Live weather, National Weather Service alerts, emergency numbers, earthquakes, wildfire reports, and local places for St. George, Utah.">
 <meta property="og:url" content="https://www.stgeorgewatch.com/">
 <meta property="og:image" content="https://www.stgeorgewatch.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="St. George Watch front page: live weather, alerts and local conditions">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="St. George Watch — Live weather, alerts, crime and local conditions for St. George, UT">
-<meta name="twitter:description" content="Live weather, National Weather Service alerts, police activity, earthquakes, wildfire reports, and local places for St. George, Utah.">
+<meta name="twitter:title" content="St. George, UT Live Weather &amp; Alerts | St. George Watch">
+<meta name="twitter:description" content="Live weather, National Weather Service alerts, emergency numbers, earthquakes, wildfire reports, and local places for St. George, Utah.">
 <meta name="twitter:image" content="https://www.stgeorgewatch.com/og-image.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "St. George Watch", "url": "https://www.stgeorgewatch.com/", "description": "Live weather, National Weather Service alerts, police activity, earthquakes, wildfire reports, and local places for St. George, Utah.", "about": {"@type": "Place", "name": "St. George, UT"}, "inLanguage": "en-US"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://www.stgeorgewatch.com/#website", "name": "St. George Watch", "url": "https://www.stgeorgewatch.com/", "description": "Live weather, National Weather Service alerts, emergency numbers, earthquakes, wildfire reports, and local places for St. George, Utah.", "inLanguage": "en-US", "about": {"@id": "https://www.stgeorgewatch.com/#place"}}, {"@type": "WebPage", "@id": "https://www.stgeorgewatch.com/#webpage", "url": "https://www.stgeorgewatch.com/", "name": "St. George, UT Live Weather & Alerts | St. George Watch", "description": "Live weather, National Weather Service alerts, emergency numbers, earthquakes, wildfire reports, and local places for St. George, Utah.", "isPartOf": {"@id": "https://www.stgeorgewatch.com/#website"}, "about": {"@id": "https://www.stgeorgewatch.com/#place"}, "inLanguage": "en-US", "primaryImageOfPage": {"@type": "ImageObject", "url": "https://www.stgeorgewatch.com/og-image.png", "width": 1200, "height": 630}}, {"@type": "Place", "@id": "https://www.stgeorgewatch.com/#place", "name": "St. George, UT", "geo": {"@type": "GeoCoordinates", "latitude": 37.0965, "longitude": -113.5684}, "sameAs": "https://www.wikidata.org/wiki/Q52472"}]}</script>
 </head>
 <body>
 <div class="masthead">
   <div class="masthead-top">
-    <h1 class="site-name" style="margin:0">St. George<span>Watch</span></h1>
+    <h1 class="site-name" style="margin:0">St. George <span>Watch</span></h1>
     <div class="masthead-right">
       <div class="masthead-meta">St. George, UT<br><span id="live-time"></span></div>
       <span id="weather-badge" aria-live="polite"></span>
@@ -239,17 +241,17 @@ html[data-theme="light"] #weather-canvas{display:none}
     <button class="nav-item" data-tab="stats" type="button">Statistics</button>
   </nav>
 </div>
-<div class="ticker"><span class="ticker-label">Live</span><span class="ticker-scroll" id="ticker">Loading live data for St. George&hellip;</span></div>
+<div class="ticker"><span class="ticker-label">Live</span><span class="ticker-scroll" id="ticker" data-nosnippet>Loading live data for St. George&hellip;</span></div>
 <div class="statusline" role="status" aria-live="polite"><span id="srcs">Loading&hellip;</span><button id="refresh" type="button">Refresh</button></div>
 
 <div class="page-wrap"><div class="main-grid"><div>
 
 <section class="tab-section active" id="tab-overview">
-  <div class="section-head">St. George right now <span class="count" id="ov-stamp"></span></div>
+  <h2 class="section-head">St. George right now <span class="count" id="ov-stamp"></span></h2>
   <div class="alert-list">
     <div class="alert-card info click" data-go="weather" id="ov-weather"><div class="alert-icon">&#127777;&#65039;</div><div class="alert-body"><div class="alert-title">Weather</div><div class="alert-text">Loading&hellip;</div></div></div>
     <div class="alert-card info click" data-go="alerts" id="ov-alerts"><div class="alert-icon">&#9888;&#65039;</div><div class="alert-body"><div class="alert-title">Weather alerts</div><div class="alert-text">Loading&hellip;</div></div></div>
-    <div class="alert-card info click" data-go="crimemap" id="ov-safety"><div class="alert-icon">&#128660;</div><div class="alert-body"><div class="alert-title">Public safety</div><div class="alert-text">Loading&hellip;</div></div></div>
+    <div class="alert-card info click" data-go="crimemap" id="ov-safety" data-nosnippet><div class="alert-icon">&#128660;</div><div class="alert-body"><div class="alert-title">Public safety</div><div class="alert-text">Loading&hellip;</div></div></div>
     <div class="alert-card info click" data-go="alerts" id="ov-quakes"><div class="alert-icon">&#127758;</div><div class="alert-body"><div class="alert-title">Earthquakes</div><div class="alert-text">Loading&hellip;</div></div></div>
     <div class="alert-card info click" data-go="alerts" id="ov-fire"><div class="alert-icon">&#128293;</div><div class="alert-body"><div class="alert-title">Wildfire</div><div class="alert-text">Loading&hellip;</div></div></div>
     <div class="alert-card info click" data-go="stats" id="ov-facts"><div class="alert-icon">&#128202;</div><div class="alert-body"><div class="alert-title">About St. George</div><div class="alert-text">Loading&hellip;</div></div></div>
@@ -260,15 +262,15 @@ html[data-theme="light"] #weather-canvas{display:none}
 </section>
 
 <section class="tab-section" id="tab-alerts">
-  <div class="section-head">Weather alerts <span class="count">National Weather Service</span></div>
+  <h2 class="section-head">Weather alerts <span class="count">National Weather Service</span></h2>
   <div class="alert-list" id="al-nws"><div class="alert-card"><div class="alert-body"><div class="alert-text">Loading&hellip;</div></div></div></div>
-  <div class="section-head gap">Earthquakes <span class="count" id="al-q-count">U.S. Geological Survey</span></div>
+  <h3 class="section-head gap">Earthquakes <span class="count" id="al-q-count">U.S. Geological Survey</span></h3>
   <div class="alert-list" id="al-quakes"><div class="alert-card"><div class="alert-body"><div class="alert-text">Loading&hellip;</div></div></div></div>
-  <div class="section-head gap">Wildfire and prescribed burns <span class="count" id="al-f-count">National incident feed</span></div>
+  <h3 class="section-head gap">Wildfire and prescribed burns <span class="count" id="al-f-count">National incident feed</span></h3>
   <div class="alert-list" id="al-fire"><div class="alert-card"><div class="alert-body"><div class="alert-text">Loading&hellip;</div></div></div></div>
 </section>
 
-<section class="tab-section" id="tab-crimemap">
+<section class="tab-section" id="tab-crimemap" data-nosnippet>
   <div class="section-head">Area crime map <span class="count" id="cr-count"></span></div>
   <div id="cr-err"></div>
   <div class="crime-map" id="cr-map" hidden><div class="map-grid"></div><div class="map-label" id="cr-maplabel"></div><svg id="cr-svg" viewBox="-130 -110 260 220" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Map of recent police activity"></svg>
@@ -282,29 +284,29 @@ html[data-theme="light"] #weather-canvas{display:none}
 </section>
 
 <section class="tab-section" id="tab-weather">
-  <div class="section-head">Weather <span class="count" id="wx-count">National Weather Service</span></div>
+  <h2 class="section-head">Weather <span class="count" id="wx-count">National Weather Service</span></h2>
   <div id="wx-err"></div>
   <div class="weather-card" id="wx-card"><div class="weather-location">Loading&hellip;</div></div>
-  <div class="section-head gap">Next 12 hours</div>
+  <h3 class="section-head gap">Next 12 hours</h3>
   <div class="hourly" id="wx-hourly"></div>
-  <div class="section-head gap">7-day forecast</div>
+  <h3 class="section-head gap">7-day forecast</h3>
   <div class="weather-full-grid" id="wx-days"></div>
   <p class="note" id="wx-note"></p>
 </section>
 
 <section class="tab-section" id="tab-community">
-  <div class="section-head">Community <span class="count">Live where a source exists</span></div>
-  <div class="section-head" style="font-size:1rem;margin-top:0">Daylight today</div>
+  <h2 class="section-head">Community <span class="count">Live where a source exists</span></h2>
+  <h3 class="section-head" style="font-size:1rem;margin-top:0">Daylight today</h3>
   <div class="grid3" id="cm-sun"></div>
-  <div class="section-head gap" style="font-size:1rem">Upcoming holidays <span class="count">Nager.Date</span></div>
+  <h3 class="section-head gap" style="font-size:1rem">Upcoming holidays <span class="count">Nager.Date</span></h3>
   <div class="grid2" id="cm-hol"><div class="comm-card"><div class="comm-meta">Loading&hellip;</div></div></div>
-  <div class="section-head gap" style="font-size:1rem">Local government</div>
+  <h3 class="section-head gap" style="font-size:1rem">Local government</h3>
   <div class="grid2" id="cm-gov"></div>
   <div class="alert-card warn" style="margin-top:14px"><div class="alert-icon">&#128197;</div><div class="alert-body"><div class="alert-title">Event listings are not connected yet</div><div class="alert-text">City calendars, school notices, and neighborhood meetings are published in formats a web page cannot read directly. Nothing here is guessed. Use the city links above for the official calendar.</div></div></div>
 </section>
 
 <section class="tab-section" id="tab-food">
-  <div class="section-head">Food &amp; Local <span class="count">OpenStreetMap</span></div>
+  <h2 class="section-head">Food &amp; Local <span class="count">OpenStreetMap</span></h2>
   <div id="fd-err"></div>
   <div class="chips" id="fd-chips" role="group" aria-label="Filter places"></div>
   <div class="grid2" id="fd-grid"><div class="food-card"><div class="food-type">Opens when you visit this tab&hellip;</div></div></div>
@@ -312,7 +314,7 @@ html[data-theme="light"] #weather-canvas{display:none}
 </section>
 
 <section class="tab-section" id="tab-emergency">
-  <div class="section-head">Emergency &amp; Nearby <span class="count">Information only</span></div>
+  <h2 class="section-head">Emergency &amp; Nearby <span class="count">Information only</span></h2>
   <div class="alert-card danger"><div class="alert-icon">&#128680;</div><div class="alert-body"><div class="alert-title">Life-threatening emergency? Call 911.</div><div class="alert-text">This page is information only. It is not an emergency service and cannot send help. If someone is in danger, call 911.</div></div></div>
   <div class="grid2 em-nums" id="em-nums">
     <a class="food-card" href="tel:911"><div class="food-name">911</div><div class="food-type">Police, fire, and medical emergencies</div></a>
@@ -321,7 +323,7 @@ html[data-theme="light"] #weather-canvas{display:none}
     <a class="food-card" href="tel:211"><div class="food-name">211</div><div class="food-type">Local help with food, housing, and bills, where available</div></a>
   </div>
   <p class="note"><a href="#radio" data-go="radio">Radio: where to tune for emergency information &rarr;</a></p>
-  <div class="section-head gap" style="font-size:1rem">Closest to you</div>
+  <h3 class="section-head gap" style="font-size:1rem">Closest to you</h3>
   <div class="em-loc"><button class="chip" id="em-loc" type="button">Use my location</button><span class="note" id="em-ref">Sorted from the center of St. George.</span></div>
   <div id="em-err"></div>
   <div class="chips" id="em-chips" role="group" aria-label="Filter places"></div>
@@ -330,7 +332,7 @@ html[data-theme="light"] #weather-canvas{display:none}
 </section>
 
 <section class="tab-section" id="tab-radio">
-  <div class="section-head">Radio <span class="count">Where to tune</span></div>
+  <h2 class="section-head">Radio <span class="count">Where to tune</span></h2>
   <a class="ybcy-link" href="https://www.ybcy.app/?zip=84770" style="display:block;margin:6px 0 14px;padding:13px 15px;border-radius:12px;background:#1f3a68;color:#fff;text-decoration:none;font-weight:700;line-height:1.35">&#128225; Ham &amp; emergency radio guide for this area <span style="display:block;font-weight:400;font-size:.88em;opacity:.85">NOAA weather channels, alert stations, ham calling frequencies and how to get licensed &middot; Danddee Handdee &rarr;</span></a>
   <p class="note" style="margin-top:0">When phones and the internet go down, a battery or crank radio still works. This dial shows where to tune, and plays a station's live stream when it has one. It cannot receive radio signals itself.</p>
   <div class="rd">
@@ -364,20 +366,20 @@ html[data-theme="light"] #weather-canvas{display:none}
 </section>
 
 <section class="tab-section" id="tab-stats">
-  <div class="section-head">Statistics <span class="count">Live and public sources</span></div>
-  <div class="section-head" style="font-size:1rem;margin-top:0">About St. George</div>
+  <h2 class="section-head">Statistics <span class="count">Live and public sources</span></h2>
+  <h3 class="section-head" style="font-size:1rem;margin-top:0">About St. George</h3>
   <div class="grid3" id="st-facts"><div class="stat-card"><div class="lab">Loading&hellip;</div></div></div>
   <p class="note" id="st-facts-note"></p>
-  <div class="section-head gap" style="font-size:1rem">Income, age, and housing <span class="count" id="st-cen-year"></span></div>
+  <h3 class="section-head gap" style="font-size:1rem">Income, age, and housing <span class="count" id="st-cen-year"></span></h3>
   <div class="grid3" id="st-census"></div>
   <p class="note" id="st-census-note"></p>
-  <div class="section-head gap" style="font-size:1rem">Public safety</div>
+  <h3 class="section-head gap" style="font-size:1rem">Public safety</h3>
   <div id="st-crime"></div>
-  <div class="section-head gap" style="font-size:1rem">Yearly crime totals <span class="count">FBI Crime Data Explorer</span></div>
+  <h3 class="section-head gap" style="font-size:1rem">Yearly crime totals <span class="count">FBI Crime Data Explorer</span></h3>
   <div id="st-fbi"></div>
-  <div class="section-head gap" style="font-size:1rem">Earthquakes, last 30 days</div>
+  <h3 class="section-head gap" style="font-size:1rem">Earthquakes, last 30 days</h3>
   <div class="grid3" id="st-quake"></div>
-  <div class="section-head gap" style="font-size:1rem">Wildfire incidents</div>
+  <h3 class="section-head gap" style="font-size:1rem">Wildfire incidents</h3>
   <div class="grid3" id="st-fire"></div>
 </section>
 
